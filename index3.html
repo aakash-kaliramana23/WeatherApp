@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>document</title>
+  <link rel="stylesheet" href="css/style3.css">
+</head>
+<body>
+<div class="navbar-container">
+  <div class="nav-inner">
+    <div class="nav-logo"> Weather App</div>
+    <div class="nav-card">
+      <a href="index.html"><span>Weather</span></a>
+      <a href="index3.html"><span>Weather-Disease</span></a>
+    </div>
+  </div>
+</div>
+  <h2>Select Weather Type</h2>
+  <select id="weatherSelect">
+    <option value="">--Select Weather--</option>
+    <option value="sunny">Sunny</option>
+    <option value="rainy">Rainy</option>
+    <option value="cloudy">Cloudy</option>
+    <option value="cold">Cold</option>
+    <option value="stormy">Stormy</option>
+  </select>
+
+  <div id="diseaseDisplay"></div>
+
+  <script>
+   let allDiseases = {
+  "sunny": [
+    {
+      name: "Heatstroke",
+      Symptoms: ["High body temperature (above 40°C / 104°F)", "Hot, red, dry, or damp skin (sweating may stop)"],
+      Precautions: ["Stay hydrated with water & ORS", "Avoid direct sunlight, wear hats", "Use cooling wet towels if overheated"],
+      RelatedDoctors: {
+        image: "assets/images/dr-ankur-kamra.jpg",
+        name: "Doctor Ankur Verma"
+      }
+    },
+    {
+      name: "Heat Exhaustion",
+      Symptoms: ["Heavy sweating", "Weakness, fatigue"],
+      Precautions: ["Take frequent breaks in shade if outdoors", "Avoid overexertion in hot weather", "Eat light meals"],
+      RelatedDoctors: {
+        image: "assets/images/WhatsApp_Image_2022-08-26_at_10.47.00_AM",
+        name: "Doctor Sonu Phogat"
+      }
+    },
+    {
+      name: "Food Poisoning",
+      Symptoms: ["Diarrhea", "Vomiting", "Fever sometimes"],
+      Precautions: ["Avoid street food or uncovered food", "Wash fruits and vegetables properly", "Store food in cool, hygienic places"],
+      RelatedDoctors: {
+        image: "assets/images/dr-vikram-jain-raja-garden-hissar-paediatricians-0axw0yhfec",
+        name: "Doctor Vikram Jain"
+      }
+    },
+  ],
+
+  "rainy": [
+    {
+      name: "Dengue",
+      Symptoms: ["Pain behind the eyes", "Joint and muscle pain (often called “breakbone fever”)"],
+      Precautions: ["Use mosquito nets & repellents", "Avoid water stagnation near home", "Wear long-sleeved clothes"],
+      RelatedDoctors: {
+        image: "assets/images/Doc-r46qjox6u9davn1wzmp0lzgeiccarwon7cormu58pk.webp",
+        name: "Doctor Sahil Ghanghas"
+      }
+    },
+    {
+      name: "Typhoid",
+      Symptoms: ["Prolonged high fever", "Weakness and fatigue"],
+      Precautions: ["Drink clean, boiled/filtered water", "Avoid overexertion in hot weather", "Wash fruits/vegetables thoroughly"],
+      RelatedDoctors: {
+        image: "assets/images/images",
+        name: "Doctor Depesh Vats"
+      }
+    },
+    {
+      name: "Viral Flu (Cold & Cough)",
+      Symptoms: ["Runny/stuffy nose", "Sore throat", "Cough, sneezing"],
+      Precautions: ["Avoid getting wet in rain for long", "Keep yourself warm and dry", "Drink warm fluids"],
+      RelatedDoctors: {
+        image: "assets/images/1649239696324",
+        name: "Doctor Surender Bhakar"
+      }
+    },
+  ],
+
+  "cloudy": [
+    {
+      name: "Common Cold",
+      Symptoms: ["Runny or blocked nose", "Sneezing"],
+      Precautions: ["Keep yourself warm", "Drink warm fluids (soup, tea, water)", "Wash hands frequently"],
+      RelatedDoctors: {
+        image: "assets/images/98f9131e-5769-4d53-98a0-6f8c2e411cfcfile",
+        name: "Doctor Vinnet Kumar"
+      }
+    },
+    {
+      name: "Flu (Influenza)",
+      Symptoms: ["Sudden high fever", "Body aches, joint pain"],
+      Precautions: ["Get flu vaccination if possible", "Strengthen immunity (vitamin C, healthy diet)"],
+      RelatedDoctors: {
+        image: "assets/images/Pediatrics-VivekGoyal-hisar-96ab49",
+        name: "Doctor Vivek Goyal"
+      }
+    },
+    {
+      name: "Asthma",
+      Symptoms: ["Shortness of breath (feeling like you can’t get enough air)", "Wheezing (a whistling sound while breathing, especially when exhaling)", "Chest tightness or pressure"],
+      Precautions: ["Avoid polluted areas", "Carry inhaler always", "Stay away from allergens"],
+      RelatedDoctors: {
+        image: "assets/images/RP_kansal.png",
+        name: "Doctor Pardeep Kansal"
+      }
+    },
+  ],
+
+  "cold": [
+    {
+      name: "Bronchitis",
+      Symptoms: ["Persistent cough (with or without mucus)", "Wheezing"],
+      Precautions: ["Protect chest and throat from cold air", "Avoid smoking and secondhand smoke", "Drink warm liquids"],
+      RelatedDoctors: {
+        image: "assets/images/images (1)",
+        name: "Doctor Meenu Deswal"
+      }
+    },
+    {
+      name: "Flu (Influenza)",
+      Symptoms: ["Shivering", "Confusion or memory loss"],
+      Precautions: ["Wear multiple warm layers", "Avoid staying outside too long in extreme cold"],
+      RelatedDoctors: {
+        image: "assets/images/5",
+        name: "Doctor Amit Tyagi"
+      }
+    },
+    {
+      name: "Frostbite",
+      Symptoms: ["Numbness in fingers, toes, nose, or ears", "Skin turning pale, hard, or waxy", "Tingling or burning sensation"],
+      Precautions: ["Wear gloves, socks, and warm protective clothing in very cold weather", "Avoid prolonged exposure to freezing temperatures", "Keep hands and feet dry"],
+      RelatedDoctors: {
+        image: "assets/images/drAzad-Singh-300x300",
+        name: "Doctor Azad Singh"
+      }
+    },
+  ],
+
+  "stormy": [
+    {
+      name: "Injuries & Trauma",
+      Symptoms: ["Cuts, wounds, or fractures", "Swelling, pain, bleeding"],
+      Precautions: ["Stay indoors during storms", "Avoid standing near trees, poles, or weak structures", "Keep first-aid kit ready"],
+      RelatedDoctors: {
+        image: "assets/images/64c7787925dc33cfa874072c (1)",
+        name: "Doctor Ashu Chahal"
+      }
+    },
+    {
+      name: "Lightning Strikes",
+      Symptoms: ["Burns or skin marks", "Sudden unconsciousness"],
+      Precautions: ["Do not stay in open fields or under trees during lightning", "Avoid using mobile phones/electrical appliances outdoors"],
+      RelatedDoctors: {
+        image: "assets/images/images (2)",
+        name: "Doctor Sanjay Kumar"
+      }
+    },
+    {
+      name: "Water-borne Diseases",
+      Symptoms: ["Diarrhea or watery stools", "Skin turning pale, hard, or waxy", "Fever"],
+      Precautions: ["Drink only boiled or filtered water", "Avoid eating food exposed to flood water", "Wash hands with soap regularly"],
+      RelatedDoctors: {
+        image: "assets/images/31435-a2a4a-1",
+        name: "Doctor Sukhdev Singh"
+      }
+    },
+  ],
+};
+
+let weatherSelect = document.getElementById("weatherSelect");
+let diseaseDisplay = document.getElementById("diseaseDisplay");
+
+weatherSelect.addEventListener("change", () => {
+  let selected = weatherSelect.value;
+  diseaseDisplay.innerHTML = "";
+
+  if (selected && allDiseases[selected]) {
+    allDiseases[selected].forEach(disease => {
+      let div = document.createElement("div");
+      div.classList.add("disease");
+      div.innerHTML = `
+        <h3>${disease.name}</h3>
+        <strong>Symptoms:</strong>
+        <ul>${disease.Symptoms.map(s => `<li>${s}</li>`).join('')}</ul>
+        <strong>Precautions:</strong>
+        <ul>${disease.Precautions.map(p => `<li>${p}</li>`).join('')}</ul>
+        <div class="doctor" style="display:flex;align-items:center;margin-top:10px;">
+          <img src="${disease.RelatedDoctors.image}" alt="${disease.RelatedDoctors.name}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;margin-right:10px;">
+          <strong>${disease.RelatedDoctors.name}</strong>
+        </div>
+      `;
+      diseaseDisplay.appendChild(div);
+    });
+  } else {
+    diseaseDisplay.innerHTML = "<p>Please select a weather type.</p>";
+  }
+});
+
+  </script>
+
+</body>
+</html>
